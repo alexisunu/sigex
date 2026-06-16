@@ -1,5 +1,0 @@
-package com.sigex.application.ports.in;
-
-public class RegistrarTipoSolicitudUseCase {
-
-}
