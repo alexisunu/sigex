@@ -48,5 +48,9 @@ public class Usuario {
         this.rol = rol;
     }
 
+    public boolean esFuncionario(){
+        return this.rol.getNombre().equalsIgnoreCase("FUNCIONARIOS");
+    }
+
 
 }

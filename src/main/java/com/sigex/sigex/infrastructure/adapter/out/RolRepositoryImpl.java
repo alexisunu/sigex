@@ -25,6 +25,10 @@ public class RolRepositoryImpl implements TipoRolRepository{
 
     private TipoRol mapToDomain (TipoRolEntity entity){
 
+        if (entity  == null){
+            return null;
+        }
+
         TipoRol rol = new TipoRol();
         rol.setId(entity.getId());
         rol.setNombre(entity.getNombre());

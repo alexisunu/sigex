@@ -1,7 +1,7 @@
 package com.sigex.sigex.application.ports.in;
 
-import com.sigex.sigex.application.dto.UsuarioRequest;
-import com.sigex.sigex.application.dto.UsuarioResponse;
+import com.sigex.sigex.infrastructure.adapter.in.rest.dto.UsuarioRequest;
+import com.sigex.sigex.infrastructure.adapter.in.rest.dto.UsuarioResponse;
 
 public interface RegistrarUsuarioUseCase {
 

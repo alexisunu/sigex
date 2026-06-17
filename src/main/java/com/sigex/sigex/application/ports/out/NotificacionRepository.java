@@ -1,5 +1,8 @@
 package com.sigex.sigex.application.ports.out;
 
-public class NotificacionRepository {
+import com.sigex.sigex.domain.model.Notificacion;
+
+public interface NotificacionRepository {
     
+    Notificacion save(Notificacion notificacion);
 }

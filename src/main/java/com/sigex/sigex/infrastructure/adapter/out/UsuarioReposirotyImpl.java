@@ -46,6 +46,10 @@ public class UsuarioReposirotyImpl  implements UsuarioRepository {
 
     private Usuario mapToDomain(UsuarioEntity entity) {
 
+        if(entity == null){
+            return null;
+        }
+        
         TipoRol rol = new TipoRol();
         rol.setId(entity.getRol().getId());
         rol.setNombre(entity.getRol().getNombre());

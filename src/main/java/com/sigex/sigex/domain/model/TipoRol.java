@@ -8,6 +8,15 @@ public class TipoRol {
     public TipoRol() {
     }
 
+    
+
+    public TipoRol(Long id, String nombre) {
+        this.id = id;
+        this.nombre = nombre;
+    }
+
+
+
     public Long getId() {
         return id;
     }

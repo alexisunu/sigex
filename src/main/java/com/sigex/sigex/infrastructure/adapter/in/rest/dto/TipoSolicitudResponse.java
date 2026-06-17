@@ -1,4 +1,4 @@
-package com.sigex.sigex.application.dto;
+package com.sigex.sigex.infrastructure.adapter.in.rest.dto;
 
 public class TipoSolicitudResponse {
     

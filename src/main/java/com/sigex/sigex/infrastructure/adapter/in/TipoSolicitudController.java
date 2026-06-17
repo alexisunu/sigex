@@ -3,9 +3,9 @@ package com.sigex.sigex.infrastructure.adapter.in;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.sigex.sigex.application.dto.TipoSolicitudRequest;
-import com.sigex.sigex.application.dto.TipoSolicitudResponse;
 import com.sigex.sigex.application.ports.in.RegistrarTipoSolicitudUseCase;
+import com.sigex.sigex.infrastructure.adapter.in.rest.dto.TipoSolicitudRequest;
+import com.sigex.sigex.infrastructure.adapter.in.rest.dto.TipoSolicitudResponse;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,12 +24,14 @@ public class TipoSolicitudController {
     }
 
     @PostMapping
-    public ResponseEntity<TipoSolicitudResponse> registrarTipoSolicitud(@RequestBody TipoSolicitudRequest request) {
-        TipoSolicitudResponse response = registrarTipoSolicitudUseCase.registrarTipoSolicitud(request);
-        if (response == null) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+    public ResponseEntity<?> registrarTipoSolicitud(@RequestBody TipoSolicitudRequest request) {
+        try{
+            TipoSolicitudResponse response = registrarTipoSolicitudUseCase.registrarTipoSolicitud(request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        }catch(IllegalArgumentException e){
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+
     }
     
 }

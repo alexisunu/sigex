@@ -38,7 +38,18 @@ public class TipoSolicitudRepositoryImpl implements TipoSolicitudRepository{
     }
 
 
+    @Override
+    public TipoSolicitud findById(Long id){
+        return mapToDomain(jpaTipoSolicitudRepository.findById(id).orElse(null));
+    }
+
+
     private TipoSolicitud mapToDomain(TipoSolicitudEntity entity) {
+
+        if(entity == null){
+            return null;
+        }
+
         TipoSolicitud tipoSolicitud = new TipoSolicitud();
         tipoSolicitud.setId(entity.getId());
         tipoSolicitud.setNombre(entity.getNombre());
@@ -46,6 +57,7 @@ public class TipoSolicitudRepositoryImpl implements TipoSolicitudRepository{
         tipoSolicitud.setTiempoEstimadoDias(entity.getTiempoEstimadoDias());
         return tipoSolicitud;
     }
+
 
 
 
